@@ -9,28 +9,31 @@ import { verifier, bilan } from "../outils/verifier.js";
 
 // 1. Le tableau des noms des plats (map)
 function nomsDesPlats(liste) {
-  return null;
+  return liste.map((plat) => plat.nom);
 }
 
 // 2. Seulement les plats disponibles (filter)
 function platsDisponibles(liste) {
-  return null;
+  return liste.filter((plat) => plat.disponible);
 }
+
 
 // 3. Le plat qui a cet id, ou undefined (find)
 function trouverPlat(liste, id) {
-  return null;
-}
+  return liste.find((plat) => plat.id === id);
+} 
+
 
 // 4. Les NOMS des boissons (filter puis map)
 function boissons(liste) {
-  return null;
+  return liste.filter((plat) => plat.categorie === "boisson").map((plat) => plat.nom);
 }
 
 // 5. true s'il y a au moins un plat épicé (some)
 function ilYaDesPlatsEpices(liste) {
-  return null;
+  return liste.some((plat) => plat.epice);
 }
+
 
 // ---------- Étape 2 : calculer avec reduce ----------
 
