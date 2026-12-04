@@ -19,8 +19,28 @@ function preparerPlat(nom, ms) {
 // Préparez le plat (1000 ms) avec then / catch / finally :
 // affichez le message ou « Erreur : … », puis « Ticket fermé ».
 // N'oubliez pas de RENVOYER la chaîne de promesses (return preparerPlat(...)...).
-function etape1(nom) {
-  // À compléter
+function etape1() {
+  preparerPlat("Garba", 1000)
+    .then((message) => {
+      console.log("Garba :", message);
+    })
+    .catch((erreur) => {
+      console.error("Erreur Garba :", erreur);
+    })
+    .finally(() => {
+      console.log("Ticket fermé");
+    });
+
+  preparerPlat("Foutou sauce graine", 1000)
+    .then((message) => {
+      console.log("Foutou sauce graine :", message);
+    })
+    .catch((erreur) => {
+      console.error("Erreur Foutou sauce graine :", erreur);
+    })
+    .finally(() => {
+      console.log("Ticket fermé");
+    });
 }
 
 // ---------- Étape 2 : async / await ----------
@@ -33,13 +53,42 @@ async function servirMenu() {
 // ---------- Étape 3 : les erreurs ----------
 // Essaie de préparer « nom » (300 ms). En cas d'erreur : affiche l'erreur et prépare un Garba (300 ms).
 // Renvoie toujours un message. Affiche « Ticket fermé » dans tous les cas.
-async function servirAvecSecours(nom) {
-  // À compléter
+async function servirMenu() {
+  const debut = Date.now();
+
+  const entree = await preparerPlat("Salade d'avocat", 500);
+  console.log(entree);
+
+  const plat = await preparerPlat("Kedjenou de poulet", 1000);
+  console.log(plat);
+
+  const dessert = await preparerPlat("Dêguê", 300);
+  console.log(dessert);
+
+  const dureeTotale = Date.now() - debut;
+  return dureeTotale;
 }
 
 // Lance l'erreur "Commande vide" si commande.lignes est vide ; renvoie "Commande valide" sinon.
+async function servirAvecSecours(nom) {
+  try {
+    const resultat = await preparerPlat(nom, 1000);
+    return resultat;
+  } catch (erreur) {
+    console.error("Échec de préparation :", erreur);
+    const secours = await preparerPlat("Garba", 1000);
+    return secours;
+  } finally {
+    console.log("Ticket fermé");
+  }
+}
+
 async function verifierCommande(commande) {
-  // À compléter
+  if (!commande || !Array.isArray(commande.lignes) || commande.lignes.length === 0) {
+    throw new Error("Commande vide");
+  }
+
+  return "Commande valide";
 }
 
 // ---------- Exécution et vérifications : ne pas modifier ----------
